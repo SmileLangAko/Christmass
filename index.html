@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d3624">
+<title>Merry Christmas, Mileyyyyyyy imnidaaaa❤️</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Reusable corner ornament (holly + ribbon) for the letter -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="corner" viewBox="0 0 80 80">
+      <path d="M28 22 Q46 4 74 10 Q56 30 28 22Z" fill="#2f7a4d"/>
+      <path d="M22 28 Q4 46 10 74 Q30 56 22 28Z" fill="#2f7a4d"/>
+      <path d="M30 30 Q50 34 58 58 Q34 52 30 30Z" fill="#1f5a3a"/>
+      <circle cx="40" cy="38" r="4" fill="#d63a45"/>
+      <circle cx="46" cy="32" r="3.5" fill="#c92b36"/>
+      <circle cx="34" cy="44" r="3.5" fill="#c92b36"/>
+      <path d="M25 29 L14 48 L21 45 L24 52 L30 31Z" fill="#c92b36"/>
+      <path d="M29 25 L48 14 L45 21 L52 24 L31 30Z" fill="#c92b36"/>
+      <path d="M26 26 C8 14 8 34 24 30Z" fill="#d63a45"/>
+      <path d="M26 26 C14 8 34 8 30 24Z" fill="#d63a45"/>
+      <circle cx="27" cy="27" r="4.2" fill="#8f1620"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- Backgrounds (one per page, cross-fades) -->
+<div id="bg" aria-hidden="true">
+  <div class="bgl b1 on"></div><div class="bgl b2"></div><div class="bgl b3"></div>
+  <div class="bgl b4"></div><div class="bgl b5"></div><div class="bgl b6"></div><div class="bgl b7"></div>
+</div>
+<div id="hearts" aria-hidden="true"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<ul class="lights" id="lights" aria-hidden="true"></ul>
+
+<header id="hud">
+  <div id="progress" role="progressbar" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1" aria-label="Page progress"></div>
+  <button id="musicBtn" class="hint" type="button" aria-label="Turn Christmas music on" aria-pressed="false">🔇</button>
+</header>
+
+<main id="stage">
+
+  <!-- ============ PAGE 1 — GREETINGS ============ -->
+  <section class="page active" id="page1">
+    <span class="deco" style="left:7%;top:10%;--d:0s">⭐</span>
+    <span class="deco" style="right:8%;top:14%;--d:1s">❄️</span>
+    <span class="deco" style="left:10%;bottom:12%;--d:.5s">🎄</span>
+    <span class="deco" style="right:9%;bottom:16%;--d:1.4s">🔔</span>
+    <div class="inner">
+      <h1 class="script title reveal">Merry Christmas, Mileyyyyyyy imnidaaaa! 🎄❤️</h1>
+      <div class="gift-wrap reveal" id="giftWrap">
+        <div class="halo"></div>
+        <svg class="gift" viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <linearGradient id="gshade" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#000" stop-opacity=".25"/>
+              <stop offset=".5" stop-color="#fff" stop-opacity=".08"/>
+              <stop offset="1" stop-color="#000" stop-opacity=".3"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="100" cy="188" rx="72" ry="8" fill="rgba(0,0,0,.35)"/>
+          <g class="gift-body">
+            <rect x="30" y="94" width="140" height="88" rx="6" fill="#b3202a"/>
+            <rect x="30" y="94" width="140" height="88" rx="6" fill="url(#gshade)"/>
+            <rect x="90" y="94" width="20" height="88" fill="#f1d38a"/>
+          </g>
+          <g class="gift-lid">
+            <rect x="22" y="68" width="156" height="30" rx="6" fill="#c92b36"/>
+            <rect x="22" y="68" width="156" height="30" rx="6" fill="url(#gshade)"/>
+            <rect x="90" y="68" width="20" height="30" fill="#f1d38a"/>
+            <path d="M100 68 C68 18 34 42 60 66 C76 76 94 70 100 68Z" fill="#e8c46f"/>
+            <path d="M100 68 C132 18 166 42 140 66 C124 76 106 70 100 68Z" fill="#e8c46f"/>
+            <path d="M100 68 C80 40 58 48 68 62 C78 70 94 69 100 68Z" fill="#f6dfa0"/>
+            <path d="M100 68 C120 40 142 48 132 62 C122 70 106 69 100 68Z" fill="#f6dfa0"/>
+            <circle cx="100" cy="68" r="9" fill="#d9a94a"/>
+          </g>
+        </svg>
+      </div>
+      <p class="sub reveal">I prepared something special for you. Are you ready?</p>
+      <div class="nav reveal">
+        <button class="btn big" id="openGift" type="button">Open Your Christmas Gift ❤️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 2 — GUESS MY GIFT ============ -->
+  <section class="page" id="page2">
+    <span class="deco" style="left:6%;top:8%;--d:.2s">✨</span>
+    <span class="deco" style="right:7%;top:12%;--d:1s">⭐</span>
+    <span class="deco" style="left:8%;bottom:10%;--d:.7s">🎀</span>
+    <span class="deco" style="right:8%;bottom:12%;--d:1.6s">❄️</span>
+    <div class="inner">
+      <div class="card reveal">
+        <div class="big-emoji" id="giftEmoji">🎁</div>
+        <h2 class="script">Guess what will be my gift for you? 🎁</h2>
+        <form id="guessForm" class="guess" autocomplete="off">
+          <input id="guessInput" type="text" placeholder="Type your guess here…" enterkeyhint="go" autocapitalize="off" autocorrect="off" aria-label="Your guess">
+          <button class="btn" type="submit">Guess ❤️</button>
+        </form>
+        <p id="guessMsg" class="msg" aria-live="polite"></p>
+        <div id="guessWin" class="win" hidden>
+          <button class="btn gold big" type="button" data-go="3">Let's Open Your Gift 💌</button>
+        </div>
+      </div>
+      <div class="nav reveal"><button class="btn ghost" type="button" data-go="1">← Back</button></div>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 3 — THE LETTER ============ -->
+  <section class="page" id="page3">
+    <span class="deco" style="left:4%;top:5%;--d:0s">⭐</span>
+    <span class="deco" style="right:5%;top:9%;--d:1.2s">✨</span>
+    <div class="inner">
+      <article class="paper reveal">
+        <svg class="corner tl" viewBox="0 0 80 80" aria-hidden="true"><use href="#corner"/></svg>
+        <svg class="corner tr" viewBox="0 0 80 80" aria-hidden="true"><use href="#corner"/></svg>
+        <svg class="corner bl" viewBox="0 0 80 80" aria-hidden="true"><use href="#corner"/></svg>
+        <svg class="corner br" viewBox="0 0 80 80" aria-hidden="true"><use href="#corner"/></svg>
+        <span class="pdeco" style="left:46%;top:26px">✦</span>
+        <span class="pdeco" style="right:70px;top:60px">❄</span>
+        <span class="pdeco" style="left:62px;top:150px">♥</span>
+        <span class="pdeco" style="right:48px;top:46%">✦</span>
+        <span class="pdeco" style="left:44px;top:62%">❄</span>
+        <span class="pdeco" style="right:60px;bottom:120px">♥</span>
+        <span class="pdeco" style="left:50%;bottom:30px">✦</span>
+
+        <h2 class="script">To My Forever Love, ❤️</h2>
+
+        <!-- ✏️ WRITE YOUR LETTER HERE: each <p> is one paragraph. -->
+        <div id="letterBody">
+          <p>‎Hi Mileyyyyyyy 😁 Merry Christmas imnidaaa!! I hope nga tani nami kag happy ang imo Christmas sbung imnidaaa!🫶
+‎
+‎Akalain mo 3 years na pala us gacelebrate Christmas together omggg!! And this is the best onee!! I'm truly grateful for your Christmas gift sakon omg couple keychain ba namern ng Lovely Runner HAHAHAHHAHA loveittt imnidaaa! 🫶🥰
+‎
+‎I hope this letter gift makes your Christmas filled with joy and love. 🫶
+‎
+‎Haysst, from being mahuyaon sa isa't isa to being this wala na huya ba namern HAHAHAHAHHA I love our progress imnidaaa, and I'm super grateful gid ko nga ara ka sa life ko imnidaaa. 🥰
+‎
+‎Thank you for being part of my days, biskan maka updanay lang ta kadali or kakit anay lang ta kadali I'm so happy na talaga basta makita talang kaa🥹, kag thank you for staying with me through different moments imnidaa🫶. Biskan ano pa ka simple nga things, they become special gid na basta ikaw upod ko. 🥰
+‎
+‎And of courseee, this isn't our last Christmas together Mileyyyyyy haaa!! We still have so many memories to make 🥹, places to go, makadto pata bala sa ibang bansa 🥹, mga things to try pa natirn together, kag mga random moments naton nga biskan corny, importanti funny a HAHAHAHHA. I hope nga way ni katapusan ang pag celebrate naton Christmas together 🫶. More Christmases with youuu, Mileyyyyyyy imnidaaaaaa!! 🥰
+‎
+‎I hope you never forget how special you are to me Mileyyyyyy. I may not always have the perfect words to express how much I appreciate you Mileyyyyyyy, but I hope my little efforts remind you how loved you are🥹. More memories to comee imnidaaa. I love youu alwayssss!! 🫶🥰
+‎</p>
+        </div>
+
+        <p class="sign script">Forever yours, ❤️</p>
+      </article>
+      <div class="nav reveal">
+        <button class="btn ghost" type="button" data-go="2">← Back</button>
+        <button class="btn" type="button" data-go="4">Continue ❤️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 4 — OUR MEMORIES ============ -->
+  <section class="page" id="page4">
+    <div class="inner">
+      <h2 class="script title reveal">Here's my memories with you! 📸❤️</h2>
+      <p class="sub reveal">Every moment with you is a memory worth keeping.</p>
+      <div class="collage reveal" aria-hidden="true">
+        <div class="pol p1"><span class="tape"></span><div class="pic a">🎄</div><b class="script">Us</b></div>
+        <div class="pol p2"><span class="tape"></span><div class="pic b">💞</div><b class="script">Always</b></div>
+        <div class="pol p3"><span class="tape"></span><div class="pic c">⛄</div><b class="script">Cozy</b></div>
+        <span class="stk s1">⭐</span><span class="stk s2">🎀</span><span class="stk s3">❤️</span>
+        <span class="stk s4">🍬</span><span class="stk s5">❄️</span>
+      </div>
+      <div class="nav reveal">
+        <button class="btn ghost light" type="button" data-go="3">← Back</button>
+        <button class="btn gold" type="button" data-go="5">See Our Memories</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 5 — PHOTO GALLERY ============ -->
+  <section class="page" id="page5">
+    <div class="inner">
+      <div class="gallery">
+
+        <!-- 📷 Replace images/photo1.jpg, photo2.jpg, photo3.jpg with your pictures; edit captions below. -->
+        <figure class="frame f-polaroid reveal" tabindex="0">
+          <div class="ph"><img src="images/photo1.jpg" alt="Our memory number 1" data-photo="photo1.jpg"></div>
+          <figcaption class="script">This is ang pag debut ni Ashleyyy huhu nakapicture gid man us after pila ka dayss🥹🫶</figcaption>
+        </figure>
+
+        <figure class="frame f-scrap reveal" tabindex="0">
+          <span class="tapey t1"></span><span class="tapey t2"></span>
+          <span class="stk-a">🌟</span><span class="stk-b">🎄</span><span class="stk-c">🍬</span>
+          <div class="ph"><img src="images/photo2.jpg" alt="Our memory number 2" data-photo="photo2.jpg"></div>
+          <figcaption class="script">This is ang pag cheerdance naton sang grade 10 HAHAHHAHAHA simple man pero big memories gid ni sakon🥹 kay amo ni ang last naton nga classmate-tanay kag amo ni ang last naton nga cheerdance together🥹</figcaption>
+        </figure>
+
+        <figure class="frame f-elegant reveal" tabindex="0">
+          <span class="fairy ft"></span><span class="fairy fb"></span><span class="fairy fl"></span><span class="fairy fr"></span>
+          <span class="hc h1">♥</span><span class="hc h2">♥</span><span class="hc h3">♥</span><span class="hc h4">♥</span>
+          <div class="mat"><div class="ph"><img src="images/photo3.jpg" alt="Our memory number 3" data-photo="photo3.jpg"></div></div>
+          <figcaption class="script">And lastly amo ni ang pag Senior's Ball naton🥹 kay kis a nlng us daan gakit anay that time and way nata ka kuha2 picture for a long time kay busy sa isa't isa kag diri nlng ta ka pic liwatt saur loveitttt 🥹🫶</figcaption>
+        </figure>
+
+      </div>
+      <div class="nav reveal">
+        <button class="btn ghost" type="button" data-go="4">← Back</button>
+        <button class="btn" type="button" data-go="6">Next 🎶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 6 — SONGS ============ -->
+  <section class="page" id="page6">
+    <span class="deco" style="left:6%;top:6%;--d:.3s">🎶</span>
+    <span class="deco" style="right:7%;top:8%;--d:1.1s">✨</span>
+    <div class="inner">
+      <h2 class="script title reveal">Songs That Remind Me of Us 🎶❤️</h2>
+      <p class="sub reveal">Favorite natin na songs imnidaaaa🫶😇</p>
+
+      <!-- 🎵 Edit titles/artists here. Replace songs/song1.mp3 and songs/song2.mp3 with your files. -->
+      <div class="songs">
+        <article class="song reveal">
+          <div class="song-top">
+            <div class="vinyl"><div class="label"></div></div>
+            <div class="meta"><h3>Little Things</h3><p>One Direction</p></div>
+            <button class="play-btn" type="button" aria-label="Play Little Things">▶</button>
+          </div>
+          <div class="bar"><i></i></div>
+          <audio controls preload="none" src="songs/song1.mp3"></audio>
+          <p class="status" aria-live="polite"></p>
+        </article>
+
+        <article class="song reveal">
+          <div class="song-top">
+            <div class="vinyl alt"><div class="label"></div></div>
+            <div class="meta"><h3>Yellow</h3><p>Coldplay</p></div>
+            <button class="play-btn" type="button" aria-label="Play Yellow">▶</button>
+          </div>
+          <div class="bar"><i></i></div>
+          <audio controls preload="none" src="songs/song2.mp3"></audio>
+          <p class="status" aria-live="polite"></p>
+        </article>
+      </div>
+
+      <div class="nav reveal">
+        <button class="btn ghost light" type="button" data-go="5">← Back</button>
+        <button class="btn" type="button" data-go="7">Next ❤️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 7 — FINAL MESSAGE ============ -->
+  <section class="page" id="page7">
+    <span class="deco" style="left:6%;top:6%;--d:.2s">⭐</span>
+    <span class="deco" style="right:6%;top:9%;--d:1s">✨</span>
+    <span class="deco" style="left:5%;bottom:8%;--d:.6s">❄️</span>
+    <span class="deco" style="right:6%;bottom:10%;--d:1.3s">🎁</span>
+    <div class="inner">
+      <svg class="tree reveal" viewBox="0 0 140 180" aria-hidden="true">
+        <text x="70" y="30" text-anchor="middle" font-size="30" fill="#f6dfa0" class="tstar">★</text>
+        <polygon points="70,24 102,74 38,74" fill="#1f6b43"/>
+        <polygon points="70,50 114,114 26,114" fill="#1a5c3a"/>
+        <polygon points="70,84 126,154 14,154" fill="#154d31"/>
+        <rect x="62" y="154" width="16" height="20" fill="#6b3f26"/>
+        <path d="M50 70 Q70 82 90 70" stroke="#f6dfa0" stroke-width="2" fill="none" stroke-dasharray="1 5" stroke-linecap="round"/>
+        <path d="M38 110 Q70 126 102 110" stroke="#f6dfa0" stroke-width="2" fill="none" stroke-dasharray="1 5" stroke-linecap="round"/>
+        <path d="M26 148 Q70 168 114 148" stroke="#f6dfa0" stroke-width="2" fill="none" stroke-dasharray="1 5" stroke-linecap="round"/>
+        <circle class="orn" style="animation-delay:0s" cx="62" cy="64" r="4.5" fill="#d63a45"/>
+        <circle class="orn" style="animation-delay:.4s" cx="80" cy="96" r="4.5" fill="#f6dfa0"/>
+        <circle class="orn" style="animation-delay:.8s" cx="52" cy="102" r="4.5" fill="#f6dfa0"/>
+        <circle class="orn" style="animation-delay:1.1s" cx="92" cy="130" r="4.5" fill="#d63a45"/>
+        <circle class="orn" style="animation-delay:.2s" cx="44" cy="138" r="4.5" fill="#d63a45"/>
+        <circle class="orn" style="animation-delay:.6s" cx="68" cy="140" r="4.5" fill="#f6dfa0"/>
+      </svg>
+      <h1 class="script title final reveal">MERRY CHRISTMAS AGAIN, Mileyyyyyyy imnidaaaa! 🎄❤️</h1>
+      <div class="final-card reveal">
+        <p>Thank you for being one of the most beautiful parts of my life. I hope this little gift reminds you how special you are to me. I may not always have the perfect words, but I hope you always feel how much you mean to me.</p>
+        <p>Here's to more memories, more laughter, more adventures, and more Christmases together.</p>
+        <p class="love script">I love you! ❤️</p>
+      </div>
+      <div class="glow-hearts reveal" aria-hidden="true"><span>♥</span><span>♥</span><span>♥</span><span>♥</span><span>♥</span></div>
+      <p class="made script reveal">Made with love, just for you. ❤️</p>
+      <div class="nav reveal">
+        <button class="btn ghost light" type="button" data-go="6">← Back</button>
+        <button class="btn gold" type="button" data-go="1">Replay 🎁</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<script src="script.js"></script>
+</body>
+</html>
